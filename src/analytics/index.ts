@@ -36,9 +36,28 @@ export async function logDeviceSelect(device: string): Promise<void> {
   } catch {}
 }
 
-export async function logIap(event: 'purchase' | 'restore', source?: PurchaseSource): Promise<void> {
+/** Purchase price as reported by the store; lets GA4 attribute revenue to `iap_purchase`. */
+export interface IapRevenue {
+  value: number;
+  currency: string;
+}
+
+export async function logIap(
+  event: 'purchase' | 'restore',
+  source?: PurchaseSource,
+  revenue?: IapRevenue,
+): Promise<void> {
   try {
-    await logEvent(a(), `iap_${event}`, source ? { source } : undefined);
+    await logEvent(a(), `iap_${event}`, {
+      ...(source ? { source } : {}),
+      ...(revenue ? { value: revenue.value, currency: revenue.currency } : {}),
+    });
+  } catch {}
+}
+
+export async function logIapFailed(code: string, source?: PurchaseSource): Promise<void> {
+  try {
+    await logEvent(a(), 'iap_failed', { code, ...(source ? { source } : {}) });
   } catch {}
 }
 
