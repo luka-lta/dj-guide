@@ -1,5 +1,12 @@
 import type { BookmarkTab } from '../bookmarks/bookmarkKey';
 import type { PurchaseSource } from '../iap/ProContext';
+import type { DjLevel } from '../preferences/prefs';
+import type {
+  OnboardingCompletion,
+  OnboardingStep,
+  OnboardingStepAction,
+  ReminderPermissionResult,
+} from './onboardingEvents';
 
 export async function logScreenView(_routeName: string): Promise<void> {}
 export async function logSearch(_screen: string, _query: string): Promise<void> {}
@@ -25,3 +32,8 @@ export async function logRewarded(
 ): Promise<void> {}
 export async function logToolOpen(_tool: string): Promise<void> {}
 export async function logProScreenOpen(_source: PurchaseSource): Promise<void> {}
+export async function logOnboardingStep(_step: OnboardingStep, _action: OnboardingStepAction): Promise<void> {}
+export async function logOnboardingComplete(_completion: OnboardingCompletion): Promise<void> {}
+export async function logNotificationPermission(_result: ReminderPermissionResult): Promise<void> {}
+export async function logReminderOpen(_control: string): Promise<void> {}
+export async function setUserPreferences(_device: string, _level: DjLevel | null): Promise<void> {}

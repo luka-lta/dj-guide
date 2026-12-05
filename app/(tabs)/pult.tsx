@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { logDeviceSelect, logFilterChip, logSearch, logZoneSelect } from '../../src/analytics';
 import { useBookmarks } from '../../src/bookmarks/BookmarksContext';
 import { toBookmarkKey } from '../../src/bookmarks/bookmarkKey';
@@ -12,34 +12,49 @@ import { EmptyState } from '../../src/components/shared/EmptyState';
 import { RewardCard } from '../../src/components/shared/RewardCard';
 import { SearchInput } from '../../src/components/shared/SearchInput';
 import { devices } from '../../src/data/controls';
-import { DeviceId, Zone } from '../../src/data/types';
+import { Zone } from '../../src/data/types';
 import { usePro } from '../../src/iap/ProContext';
 import { useL } from '../../src/i18n/useL';
 import { useSearch } from '../../src/hooks/useSearch';
+import { usePreferences } from '../../src/preferences/PreferencesContext';
+import { DEVICE_IDS, parseDeviceId } from '../../src/preferences/prefs';
 import { COLORS } from '../../src/theme/colors';
 import { RADIUS } from '../../src/theme/radius';
 import { SPACING } from '../../src/theme/spacing';
 import { TYPE } from '../../src/theme/typography';
 import { matches } from '../../src/utils/search';
 
-const DEVICE_IDS: DeviceId[] = ['rx3', 'flx4'];
-
 export default function PultScreen() {
   const { t } = useTranslation();
   const l = useL();
-  const [currentDevice, setCurrentDevice] = useState<DeviceId>('rx3');
+  const { preferences, setDevice } = usePreferences();
+  const currentDevice = preferences.device;
   const [activeZone, setActiveZone] = useState<Zone | null>(null);
   const [isBookmarkFilter, setIsBookmarkFilter] = useState(false);
   const [rawQuery, debouncedQuery, setRawQuery] = useSearch();
   const router = useRouter();
   const { isPro } = usePro();
   const { isBookmarked } = useBookmarks();
+  // Set by a tapped reminder: opens the tip's control on its device. `at` makes a repeated tap on the same tip apply.
+  const params = useLocalSearchParams<{ device?: string; control?: string; at?: string }>();
 
   const isFirstMount = useRef(true);
   useEffect(() => {
     if (isFirstMount.current) { isFirstMount.current = false; return; }
     logDeviceSelect(currentDevice);
   }, [currentDevice]);
+  useEffect(() => {
+    const device = parseDeviceId(params.device);
+    if (device === null || !params.control) return;
+    const control = devices[device].controls.find(c => c.id === params.control);
+    if (!control) return;
+    setDevice(device);
+    setActiveZone(null);
+    setIsBookmarkFilter(false);
+    setRawQuery(l(control.name));
+    // Only a new reminder tap should apply; the language switch must not reset the search.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params.device, params.control, params.at]);
   useEffect(() => {
     if (debouncedQuery) logSearch('pult', debouncedQuery);
   }, [debouncedQuery]);
@@ -80,9 +95,9 @@ export default function PultScreen() {
   }
 
   function handleDeviceSelect(chip: string | null) {
-    const id = chip as DeviceId | null;
+    const id = parseDeviceId(chip);
     if (!id) return;
-    setCurrentDevice(id);
+    setDevice(id);
     setIsBookmarkFilter(false);
     setActiveZone(null);
     setRawQuery('');

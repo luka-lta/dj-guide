@@ -7,7 +7,7 @@ import type { IapRevenue } from '../analytics';
 export const REMOVE_ADS_SKU = 'free_ads';
 const STORAGE_KEY = 'adFree_v1';
 
-export type PurchaseSource = 'header' | 'bookmark' | 'teaser' | 'expiry_notice' | 'tools';
+export type PurchaseSource = 'header' | 'bookmark' | 'teaser' | 'expiry_notice' | 'tools' | 'onboarding' | 'settings';
 
 interface ProContextValue {
   isPro: boolean;

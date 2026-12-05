@@ -170,5 +170,56 @@
       "pitch": "Pitch needed",
       "outOfRange": "Outside ±{{percent}} %. Pick a track with a closer tempo."
     }
+  },
+  "onboarding": {
+    "skip": "Skip",
+    "next": "Next",
+    "stepOf": "Step {{step}} of {{total}}",
+    "device": {
+      "title": "Which controller do you have?",
+      "subtitle": "The controller view then shows your controls right away.",
+      "rx3Hint": "All-in-one with a screen, runs without a laptop.",
+      "flx4Hint": "USB controller for a laptop with rekordbox or Serato.",
+      "other": "Something else or none yet",
+      "otherHint": "The basics apply to any controller."
+    },
+    "level": {
+      "title": "Where are you right now?",
+      "subtitle": "This decides where the app starts.",
+      "beginner": "Beginner",
+      "beginnerHint": "I am learning what the knobs do.",
+      "some": "Some experience",
+      "someHint": "I can mix but want to get more confident.",
+      "performing": "I already play out",
+      "performingHint": "I play sets and want tools for them."
+    },
+    "reminders": {
+      "title": "A tip every day?",
+      "subtitle": "A short reminder with a tip for your controller. Tapping it opens the matching control.",
+      "at": "{{hour}}:00",
+      "enable": "Remind me at {{hour}}:00",
+      "decline": "Start without reminders",
+      "denied": "Notifications are off. You can allow them later in your phone settings."
+    },
+    "pro": {
+      "title": "DJ Guide Pro",
+      "subtitle": "Buy once, no subscription.",
+      "cta": "Get Pro ({{price}})"
+    }
+  },
+  "reminders": {
+    "channelName": "Tip of the day",
+    "notificationTitle": "Tip: {{control}}"
+  },
+  "settings": {
+    "title": "Settings",
+    "open": "Open settings",
+    "device": "Controller",
+    "level": "Experience",
+    "reminder": "Daily reminder",
+    "reminderOff": "Off",
+    "reminderDenied": "Notifications are turned off in your system settings.",
+    "openSystemSettings": "Open system settings",
+    "done": "Done"
   }
 }

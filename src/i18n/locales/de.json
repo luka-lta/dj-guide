@@ -170,5 +170,56 @@
       "pitch": "Nötiger Pitch",
       "outOfRange": "Liegt außerhalb von ±{{percent}} %. Wähle einen Track mit näherem Tempo."
     }
+  },
+  "onboarding": {
+    "skip": "Überspringen",
+    "next": "Weiter",
+    "stepOf": "Schritt {{step}} von {{total}}",
+    "device": {
+      "title": "Welches Pult hast du?",
+      "subtitle": "Die Pult-Ansicht zeigt dann gleich deine Bedienelemente.",
+      "rx3Hint": "All-in-one mit Bildschirm, läuft ohne Laptop.",
+      "flx4Hint": "USB-Controller für den Laptop mit rekordbox oder Serato.",
+      "other": "Anderes oder noch keins",
+      "otherHint": "Die Grundlagen passen zu jedem Pult."
+    },
+    "level": {
+      "title": "Wo stehst du gerade?",
+      "subtitle": "Danach richtet sich, wo die App startet.",
+      "beginner": "Anfänger",
+      "beginnerHint": "Ich lerne gerade, was die Regler machen.",
+      "some": "Etwas Erfahrung",
+      "someHint": "Ich kann mixen, will aber sicherer werden.",
+      "performing": "Ich lege schon auf",
+      "performingHint": "Ich spiele Sets und suche Werkzeuge dafür."
+    },
+    "reminders": {
+      "title": "Jeden Tag ein Tipp?",
+      "subtitle": "Eine kurze Erinnerung mit einem Tipp zu deinem Pult. Tippen öffnet das passende Bedienelement.",
+      "at": "{{hour}}:00",
+      "enable": "Um {{hour}}:00 erinnern",
+      "decline": "Ohne Erinnerung starten",
+      "denied": "Mitteilungen sind aus. Du kannst sie später in den Einstellungen deines Telefons erlauben."
+    },
+    "pro": {
+      "title": "DJ Guide Pro",
+      "subtitle": "Einmal kaufen, kein Abo.",
+      "cta": "Pro holen ({{price}})"
+    }
+  },
+  "reminders": {
+    "channelName": "Tipp des Tages",
+    "notificationTitle": "Tipp: {{control}}"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "open": "Einstellungen öffnen",
+    "device": "Pult",
+    "level": "Erfahrung",
+    "reminder": "Tägliche Erinnerung",
+    "reminderOff": "Aus",
+    "reminderDenied": "Mitteilungen sind in den Systemeinstellungen ausgeschaltet.",
+    "openSystemSettings": "Systemeinstellungen öffnen",
+    "done": "Fertig"
   }
 }
