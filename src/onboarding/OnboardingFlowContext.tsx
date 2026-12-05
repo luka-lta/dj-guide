@@ -8,7 +8,6 @@ import type {
   ReminderPermissionResult,
 } from '../analytics/onboardingEvents';
 import { usePreferences } from '../preferences/PreferencesContext';
-import { toStartRoute } from './startRoute';
 
 interface FinishInput {
   reminders: ReminderPermissionResult;
@@ -20,7 +19,7 @@ interface OnboardingFlowValue {
   setDeviceChoice: (choice: OnboardingDeviceChoice) => void;
   /** Logs the step and remembers skips for `onboarding_complete`. */
   leaveStep: (step: OnboardingStep, action: OnboardingStepAction) => void;
-  /** Stores the result, logs `onboarding_complete` and opens the start tab of the chosen level. */
+  /** Stores the result, logs `onboarding_complete` and opens the Pult tab. */
   finish: (input: FinishInput) => void;
 }
 
@@ -63,7 +62,7 @@ export function OnboardingFlowProvider({ children }: { children: React.ReactNode
         skipped_steps: skippedSteps.current.size,
         pro_offer_shown: isProOfferShown ? 1 : 0,
       });
-      router.replace(toStartRoute(preferences.level));
+      router.replace('/(tabs)/pult');
     },
     [preferences.level, setReminderHour, completeOnboarding, router],
   );

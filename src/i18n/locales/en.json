@@ -185,7 +185,7 @@
     },
     "level": {
       "title": "Where are you right now?",
-      "subtitle": "This decides where the app starts.",
+      "subtitle": "This helps us tailor the app to you.",
       "beginner": "Beginner",
       "beginnerHint": "I am learning what the knobs do.",
       "some": "Some experience",
