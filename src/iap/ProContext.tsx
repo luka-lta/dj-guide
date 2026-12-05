@@ -1,12 +1,13 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { finishTransaction, getAvailablePurchases, requestPurchase, useIAP } from 'expo-iap';
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { logIap } from '../analytics';
+import { logIap, logIapFailed } from '../analytics';
+import type { IapRevenue } from '../analytics';
 
 export const REMOVE_ADS_SKU = 'free_ads';
 const STORAGE_KEY = 'adFree_v1';
 
-export type PurchaseSource = 'header' | 'bookmark' | 'teaser' | 'expiry_notice' | 'tools';
+export type PurchaseSource = 'header' | 'bookmark' | 'teaser' | 'expiry_notice' | 'tools' | 'onboarding' | 'settings';
 
 interface ProContextValue {
   isPro: boolean;
@@ -36,6 +37,8 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
   const [isProResolved, setIsProResolved] = useState(false);
   const [isPending, setIsPending] = useState(false);
   const purchaseSourceRef = useRef<PurchaseSource | undefined>(undefined);
+  // Ref instead of state so the onPurchaseSuccess callback always sees the current price.
+  const revenueRef = useRef<IapRevenue | undefined>(undefined);
 
   const { connected, products, fetchProducts } = useIAP({
     onPurchaseSuccess: async purchase => {
@@ -43,10 +46,11 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
       await AsyncStorage.setItem(STORAGE_KEY, '1');
       setIsPro(true);
       setIsPending(false);
-      logIap('purchase', purchaseSourceRef.current);
+      logIap('purchase', purchaseSourceRef.current, revenueRef.current);
     },
-    onPurchaseError: () => {
+    onPurchaseError: error => {
       setIsPending(false);
+      logIapFailed(error.code ?? 'unknown', purchaseSourceRef.current);
     },
   });
 
@@ -94,7 +98,13 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
     }
   }, [connected]);
 
-  const price = products.find(p => p.id === REMOVE_ADS_SKU)?.displayPrice ?? null;
+  const product = products.find(p => p.id === REMOVE_ADS_SKU);
+  const price = product?.displayPrice ?? null;
+
+  useEffect(() => {
+    if (product?.price == null) return;
+    revenueRef.current = { value: product.price, currency: product.currency };
+  }, [product?.price, product?.currency]);
 
   return (
     <ProContext.Provider value={{ isPro, isProResolved, isPending, price, buy, restore }}>

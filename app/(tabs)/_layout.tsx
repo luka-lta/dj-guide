@@ -1,10 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useAds } from '../../src/ads/AdsContext';
 import { AdTabBar } from '../../src/components/shared/AdTabBar';
 import { LanguageSwitcherButton } from '../../src/components/shared/LanguageSwitcherButton';
 import { ProButton } from '../../src/components/shared/ProButton';
+import { SettingsButton } from '../../src/components/shared/SettingsButton';
 import { COLORS } from '../../src/theme/colors';
 import { SPACING } from '../../src/theme/spacing';
 
@@ -23,11 +25,11 @@ export default function TabsLayout() {
     icon: IoniconName;
     iconActive: IoniconName;
   }[] = [
-    { name: 'pult', title: t('tabs.pult.title'), label: t('tabs.pult.label'), icon: 'radio-outline', iconActive: 'radio' },
+    { name: 'pult', title: t('tabs.pult.title'), label: t('tabs.pult.label'), icon: 'options-outline', iconActive: 'options' },
     { name: 'rekordbox', title: t('tabs.rekordbox.title'), label: t('tabs.rekordbox.label'), icon: 'disc-outline', iconActive: 'disc' },
     { name: 'grundlagen', title: t('tabs.grundlagen.title'), label: t('tabs.grundlagen.label'), icon: 'musical-notes-outline', iconActive: 'musical-notes' },
-    { name: 'troubleshoot', title: t('tabs.troubleshoot.title'), label: t('tabs.troubleshoot.label'), icon: 'construct-outline', iconActive: 'construct' },
-    { name: 'tools', title: t('tabs.tools.title'), label: t('tabs.tools.label'), icon: 'options-outline', iconActive: 'options' },
+    { name: 'troubleshoot', title: t('tabs.troubleshoot.title'), label: t('tabs.troubleshoot.label'), icon: 'help-buoy-outline', iconActive: 'help-buoy' },
+    { name: 'tools', title: t('tabs.tools.title'), label: t('tabs.tools.label'), icon: 'construct-outline', iconActive: 'construct' },
   ];
 
   return (
@@ -42,13 +44,17 @@ export default function TabsLayout() {
         },
         headerTintColor: COLORS.text,
         headerTitleStyle: {
-          fontWeight: '700',
+          fontWeight: '600',
           fontSize: 16,
-          letterSpacing: -0.1,
         },
         headerShadowVisible: false,
         headerLeft: () => <ProButton />,
-        headerRight: () => <LanguageSwitcherButton />,
+        headerRight: () => (
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <SettingsButton />
+            <LanguageSwitcherButton />
+          </View>
+        ),
         tabBarStyle: {
           backgroundColor: COLORS.bg,
           borderTopColor: COLORS.border,
@@ -59,8 +65,7 @@ export default function TabsLayout() {
         tabBarInactiveTintColor: COLORS.textFaint,
         tabBarLabelStyle: {
           fontSize: 10,
-          fontWeight: '600',
-          letterSpacing: 0.2,
+          fontWeight: '500',
           marginBottom: 2,
         },
       }}
