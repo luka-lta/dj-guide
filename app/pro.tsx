@@ -14,7 +14,15 @@ import { RADIUS } from '../src/theme/radius';
 import { SPACING } from '../src/theme/spacing';
 import { TYPE } from '../src/theme/typography';
 
-const PURCHASE_SOURCES: readonly PurchaseSource[] = ['header', 'bookmark', 'teaser', 'expiry_notice', 'tools'];
+const PURCHASE_SOURCES: readonly PurchaseSource[] = [
+  'header',
+  'bookmark',
+  'teaser',
+  'expiry_notice',
+  'tools',
+  'onboarding',
+  'settings',
+];
 
 /** Parses the `source` search param; anything unknown falls back to the header. */
 function parseSource(raw: string | string[] | undefined): PurchaseSource {

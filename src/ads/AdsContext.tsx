@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, AppState } from 'react-native';
 import { logRewarded } from '../analytics';
 import { usePro } from '../iap/ProContext';
+import { usePreferences } from '../preferences/PreferencesContext';
 import { isAdsAllowed } from './adGate';
 import { SessionClock, isInterstitialDue } from './adPolicy';
 import { startMobileAds } from './adSdk';
@@ -51,6 +52,7 @@ export function useAds(): AdsContextValue {
 
 export function AdsProvider({ children }: { children: React.ReactNode }) {
   const { isPro, isProResolved } = usePro();
+  const { isOnboarded } = usePreferences();
   const { t } = useTranslation();
   const router = useRouter();
   const [canRequestAds, setCanRequestAds] = useState(false);
@@ -96,12 +98,13 @@ export function AdsProvider({ children }: { children: React.ReactNode }) {
     setIsPrivacyOptionsRequired(state.isPrivacyOptionsRequired);
   }, []);
 
-  // Consent is gathered once, and only for non-Pro users, so Pro users never see a prompt.
+  // Consent is gathered once, and only for non-Pro users, so Pro users never see a prompt. It waits for the onboarding,
+  // so the consent and tracking dialogs do not cover its first screen.
   useEffect(() => {
-    if (!isProResolved || isPro || hasGathered) return;
+    if (!isProResolved || !isOnboarded || isPro || hasGathered) return;
     setHasGathered(true);
     gatherAdsConsent(applyConsent);
-  }, [isProResolved, isPro, hasGathered, applyConsent]);
+  }, [isProResolved, isOnboarded, isPro, hasGathered, applyConsent]);
 
   useEffect(() => {
     if (!canRequestAds) return;
