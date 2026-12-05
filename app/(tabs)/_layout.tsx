@@ -1,10 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useAds } from '../../src/ads/AdsContext';
 import { AdTabBar } from '../../src/components/shared/AdTabBar';
 import { LanguageSwitcherButton } from '../../src/components/shared/LanguageSwitcherButton';
 import { ProButton } from '../../src/components/shared/ProButton';
+import { SettingsButton } from '../../src/components/shared/SettingsButton';
 import { COLORS } from '../../src/theme/colors';
 import { SPACING } from '../../src/theme/spacing';
 
@@ -47,7 +49,12 @@ export default function TabsLayout() {
         },
         headerShadowVisible: false,
         headerLeft: () => <ProButton />,
-        headerRight: () => <LanguageSwitcherButton />,
+        headerRight: () => (
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <SettingsButton />
+            <LanguageSwitcherButton />
+          </View>
+        ),
         tabBarStyle: {
           backgroundColor: COLORS.bg,
           borderTopColor: COLORS.border,
