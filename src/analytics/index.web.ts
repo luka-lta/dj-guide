@@ -24,6 +24,7 @@ export async function logIap(
   _revenue?: IapRevenue,
 ): Promise<void> {}
 export async function logIapFailed(_code: string, _source?: PurchaseSource): Promise<void> {}
+export async function logIapProductsFailed(_code: string): Promise<void> {}
 export async function logAdFreePrompt(): Promise<void> {}
 export async function logReviewPromptTriggered(): Promise<void> {}
 export async function logBookmark(_action: 'add' | 'remove', _tab: BookmarkTab): Promise<void> {}

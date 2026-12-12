@@ -73,6 +73,13 @@ export async function logIapFailed(code: string, source?: PurchaseSource): Promi
   } catch {}
 }
 
+/** The store product could not be loaded, independent of any purchase attempt. */
+export async function logIapProductsFailed(code: string): Promise<void> {
+  try {
+    await logEvent(a(), 'iap_products_failed', { code });
+  } catch {}
+}
+
 export async function logAdFreePrompt(): Promise<void> {
   try {
     await logEvent(a(), 'ad_free_prompt_shown');
