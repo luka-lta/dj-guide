@@ -60,7 +60,9 @@
     "rewardActive": "Ad-free for {{time}}",
     "rewardCta": "Watch a video for 1 hour ad-free",
     "rewardHint": "Fewer ads? One video gets you 1 hour without any.",
-    "rewardHintCta": "Watch"
+    "rewardHintCta": "Watch",
+    "unavailable": "Purchase not available right now. Please check your internet connection.",
+    "retry": "Try again"
   },
   "pult": {
     "searchPlaceholder": "Button, knob or label",

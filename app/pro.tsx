@@ -35,7 +35,7 @@ export default function ProScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ source?: string }>();
   const source = parseSource(params.source);
-  const { isPro, isPending, price, buy, restore } = usePro();
+  const { isPro, isPending, price, productStatus, buy, restore, reloadProduct } = usePro();
   const { isRewardedAvailable, isRewardActive, rewardEnd, isPrivacyOptionsRequired, showPrivacyOptions, watchRewarded } =
     useAds();
   const rewardRemaining = useRewardCountdown(rewardEnd);
@@ -44,6 +44,12 @@ export default function ProScreen() {
   useEffect(() => {
     logProScreenOpen(source);
   }, [source]);
+
+  // A failed product load at app start would otherwise leave the buy button without a product for the whole session.
+  useEffect(() => {
+    if (productStatus === 'unavailable') reloadProduct();
+    // Only on opening the screen, not on every status change.
+  }, []);
 
   useEffect(() => {
     if (showRewardedOption) logRewarded('offer_shown');
@@ -85,6 +91,15 @@ export default function ProScreen() {
             <Text style={styles.buyLabel}>{t('pro.buy', { price: price ?? '…' })}</Text>
           )}
         </TouchableOpacity>
+      )}
+
+      {!isPro && !isPending && productStatus === 'unavailable' && (
+        <View style={styles.unavailable}>
+          <Text style={styles.unavailableText}>{t('pro.unavailable')}</Text>
+          <TouchableOpacity style={styles.link} onPress={reloadProduct}>
+            <Text style={styles.linkText}>{t('pro.retry')}</Text>
+          </TouchableOpacity>
+        </View>
       )}
 
       {!isPro && (
@@ -187,6 +202,15 @@ const styles = StyleSheet.create({
   link: {
     alignItems: 'center',
     paddingVertical: SPACING.sm,
+  },
+  unavailable: {
+    alignItems: 'center',
+    gap: SPACING.xs,
+  },
+  unavailableText: {
+    ...TYPE.bodySmall,
+    color: COLORS.textMuted,
+    textAlign: 'center',
   },
   linkText: {
     ...TYPE.bodySmall,

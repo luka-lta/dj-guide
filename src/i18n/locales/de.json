@@ -60,7 +60,9 @@
     "rewardActive": "Werbefrei noch {{time}}",
     "rewardCta": "1 Std. werbefrei – Video ansehen",
     "rewardHint": "Lieber ohne Werbung? Ein Video bringt dir 1 Std. Ruhe.",
-    "rewardHintCta": "Ansehen"
+    "rewardHintCta": "Ansehen",
+    "unavailable": "Kauf gerade nicht möglich. Bitte prüfe deine Internetverbindung.",
+    "retry": "Erneut versuchen"
   },
   "pult": {
     "searchPlaceholder": "Taste, Regler oder Aufdruck",
